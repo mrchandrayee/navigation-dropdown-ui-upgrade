@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Basic and premium navigation dropdown UI built with HTML CSS and JavaScript.">
+<title>Navigation Dropdown UI Upgrade</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>NAVIGATION DROPDOWN<br>UI UPGRADE</h1>
+    <p>HTML | CSS | JS</p>
+  </header>
+
+  <section class="basic-section">
+    <h2>BASIC NAVIGATION DROPDOWN</h2>
+    <nav class="basic-nav" aria-label="Basic navigation">
+      <a href="#home" data-basic="Home">Home</a>
+      <a href="#about" data-basic="About">About</a>
+      <div class="basic-item has-menu">
+        <button type="button" class="basic-service" aria-expanded="false">Services <span class="tiny-chevron"></span></button>
+        <div class="basic-menu">
+          <a href="#web-design">Web Design</a>
+          <a href="#web-development">Web Development</a>
+          <a href="#ui-ux">UI/UX Design</a>
+          <a href="#seo">SEO Optimization</a>
+        </div>
+      </div>
+      <a href="#contact" data-basic="Contact Us">Contact Us</a>
+    </nav>
+    <p class="feedback" id="basicFeedback" aria-live="polite"></p>
+  </section>
+
+  <div class="follow-line">FOLLOW FOR MORE UI INSPIRATION</div>
+
+  <section class="premium-section">
+    <h2>PREMIUM NAVIGATION DROPDOWN</h2>
+    <nav class="premium-nav" id="premiumNav" aria-label="Premium navigation">
+      <span class="active-bg" id="activeBg" aria-hidden="true"></span>
+      <a class="premium-link" href="#home" data-tab="home"><span class="nav-icon">⌂</span><span>Home</span></a>
+      <a class="premium-link" href="#about" data-tab="about"><span class="nav-icon">♙</span><span>About</span></a>
+      <div class="premium-item" id="servicesItem">
+        <button class="premium-link service-toggle" id="servicesToggle" type="button" data-tab="services" aria-expanded="false" aria-controls="servicesMenu">
+          <span class="nav-icon">▦</span><span>Services</span><span class="up-chevron"></span>
+        </button>
+        <div class="premium-menu" id="servicesMenu" aria-label="Services menu">
+          <a href="#web-design" class="service-link"><span class="service-icon">▣</span><span class="service-copy"><b>Web Design</b><small>Modern &amp; responsive websites</small></span><span class="arrow">↗</span></a>
+          <a href="#web-development" class="service-link"><span class="service-icon">&lt;/&gt;</span><span class="service-copy"><b>Web Development</b><small>Fast &amp; scalable development</small></span><span class="arrow">↗</span></a>
+          <a href="#ui-ux" class="service-link"><span class="service-icon">⌘</span><span class="service-copy"><b>UI/UX Design</b><small>Creative digital experiences</small></span><span class="arrow">↗</span></a>
+          <a href="#seo" class="service-link"><span class="service-icon">⌕</span><span class="service-copy"><b>SEO Optimization</b><small>Grow your search visibility</small></span><span class="arrow">↗</span></a>
+        </div>
+      </div>
+      <a class="premium-link" href="#contact" data-tab="contact"><span class="nav-icon">✉</span><span>Contact Us</span></a>
+    </nav>
+    <p class="feedback" id="premiumFeedback" aria-live="polite"></p>
+  </section>
+
+  <section class="code-panels" aria-label="Code previews">
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>HTML</b></header>
+      <pre><code>&lt;div class="premium-item"&gt;
+  &lt;button class="premium-link"&gt;
+    &lt;span class="nav-icon"&gt;▦&lt;/span&gt;
+    &lt;span&gt;Services&lt;/span&gt;
+    &lt;span class="up-chevron"&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;div class="premium-menu"&gt;
+    &lt;a class="service-link"&gt;
+      &lt;span class="service-icon"&gt;▣&lt;/span&gt;
+      &lt;span class="service-content"&gt;
+        &lt;b&gt;Web Design&lt;/b&gt;
+        &lt;small&gt;Modern &amp; responsive websites&lt;/small&gt;
+      &lt;/span&gt;
+      &lt;i class="service-arrow"&gt;↗&lt;/i&gt;
+    &lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </article>
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>CSS</b></header>
+      <pre><code>.premium-dropdown:hover
+.premium-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) scale(1);
+}
+.premium-link.active {
+  background: #7654f5;
+  color: #fff;
+}
+.service-link:hover {
+  background: #f5f2ff;
+}
+.active-bg {
+  position: absolute;
+  transition: all .25s ease;
+}</code></pre>
+    </article>
+    <article class="code-panel js-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>JavaScript</b></header>
+      <pre><code>const rect = link.getBoundingClientRect();
+const navRect = nav.getBoundingClientRect();
+activeBg.style.cssText =
+  `left:${rect.left - navRect.left}px;
+   width:${rect.width}px; opacity:1;`;</code></pre>
+    </article>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
